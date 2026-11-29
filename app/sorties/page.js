@@ -17,7 +17,7 @@ export const metadata = pageMetadata({
 const header = {
   title: 'Sorties vélo à venir autour de Toulouse',
   breadcrumb: [{ name: 'Sorties' }],
-  intro: "Toutes les randonnées cyclo ouvertes à tous, sans compétition, quel que soit l'organisateur : autour de Toulouse, sorties d'exception, ultra et endurance.",
+  intro: "Toutes les randonnées cyclo ouvertes à tous, sans compétition, quel que soit l'organisateur : autour de Toulouse, sorties d'exception et longue distance.",
 }
 
 // Anciennes ancres (liens externes, redirections .htaccess) conservées.
@@ -63,7 +63,7 @@ export default function SortiesPage() {
     },
     {
       id: 'longue-distance',
-      label: 'Ultra & endurance',
+      label: 'Longue distance',
       content: <LongueDistance />,
     },
   ]

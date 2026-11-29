@@ -388,7 +388,7 @@ def to_site(e: dict) -> dict:
 
 def publish() -> tuple[int, list[Path]]:
     """Écrit data/activites.json (build) et public/data/activites.json (lecture directe sur OVH). Seules les « exception »
-    à venir sont publiées ; les « ultra » restent en base pour la future section Ultra & endurance."""
+    à venir sont publiées ; les « ultra » restent en base pour la section Longue distance."""
     today = date.today().isoformat()
     store = load_store()
     upcoming = sorted(

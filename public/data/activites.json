@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-25T21:36:04",
+  "updatedAt": "2026-11-29T11:59:07",
   "randonnees": [
     {
       "id": "gravel-pou100-grand-depart-270-km-bikepacking-100-km-100-miles-2027-2027",
@@ -62,34 +62,35 @@
       "date_label": "12-13 juin 2027",
       "titre": "Cyclomontagnarde du Vercors",
       "organisateur": "Cyclotourisme Drôme (CM Vercors)",
-      "lieu_depart": "Chabeuil (Drôme) – lieu de départ à confirmer",
-      "resume": "Traversée du Vercors en Baroudeur sur deux jours, avec étape à Vassieux-en-Vercors. En Grimpeur, une journée avec cinq distances. Les distances et dénivelés ne sont pas encore publiés, et la page ne précise pas le lieu de départ : le lien « Chabeuil » du menu est une piste non confirmée.",
-      "parcours": null,
+      "lieu_depart": "Crest (Drôme)",
+      "resume": "Départ de Crest. En un jour (Grimpeur, dimanche 13 juin) ou sur deux jours (Baroudeur, avec étape à Vassieux-en-Vercors) : de 130 km / 2 600 m D+ à 310 km / 6 000 m D+ (Ultra Grimpeur, en un jour). Parcours finalisés, sous réserve des autorisations administratives.",
+      "parcours": "130 à 310 km  jusqu'à 6 000 m D+",
       "federation": "FFVélo",
       "disciplines": [
         "route"
       ],
       "montagne": true,
       "url": "https://cmvercors.cyclotourisme26.org/epreuves/",
-      "fiabilite": "a_verifier"
+      "fiabilite": "confirmee"
     },
     {
-      "id": "gravelman-tourmalet",
+      "id": "gravelman-pays-basque-2027",
       "start": "2027-06-18",
       "end": "2027-06-20",
       "date_label": "18-20 juin 2027",
-      "titre": "GravelMan Tourmalet",
-      "organisateur": null,
-      "lieu_depart": "Hautes-Pyrénées (65)",
-      "resume": "les grands cols pyrénéens en gravel bikepacking (120 à 350 km) en autonomie.",
-      "parcours": null,
+      "titre": "GravelMan Pays Basque",
+      "organisateur": "GravelMan Series",
+      "lieu_depart": "Saint-Pée-sur-Nivelle (Pyrénées-Atlantiques)",
+      "resume": "Aventure en autonomie au Pays Basque, en gravel ou sur route : cinq distances de 60 à 500 km. Distances et dénivelés encore provisoires.",
+      "parcours": "60 à 500 km",
       "federation": "autre",
       "disciplines": [
-        "gravel"
+        "gravel",
+        "route"
       ],
-      "montagne": true,
-      "url": "https://gravelmanseries.com/",
-      "fiabilite": "a_verifier"
+      "montagne": false,
+      "url": "https://www.gravelmanseries.com/editions/gravelman-series-pays-basque-2027",
+      "fiabilite": "confirmee"
     },
     {
       "id": "cyclomontagnarde-des-alpes-brevet-randonneur-des-alpes-bourg-d-oisans-2027",

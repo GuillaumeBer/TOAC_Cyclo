@@ -1,0 +1,63 @@
+{
+  "delais": { "200": "13h30", "300": "20h00", "400": "27h00", "600": "40h00" },
+  "organisateurs": [
+    { "id": "muret", "ville": "Muret", "dep": "31", "club": "Cyclo Randonneurs Muretains", "zone": "toulouse", "url": "https://crmuret.org/brevet-randonneurs-mondiaux/" },
+    { "id": "castanet", "ville": "Castanet", "dep": "31", "club": "Cyclo Club Castanéen", "zone": "toulouse", "url": "https://www.ccc31.fr/events/" },
+    { "id": "lisle", "ville": "Lisle-sur-Tarn", "dep": "81", "club": "Les Déjantés", "zone": "toulouse", "url": "http://lesdejantes81.free.fr/calendrier2027.php" },
+    { "id": "bordeaux", "ville": "Bordeaux", "dep": "33", "club": "Randonneurs Autonomes Aquitains", "zone": "sud-ouest", "url": "https://raacyclo.blogspot.com/p/nos-organisations.html" },
+    { "id": "cahors", "ville": "Cahors", "dep": "46", "club": "Cahors Cyclotourisme", "zone": "sud-ouest", "url": "https://www.cahorscyclotourisme.com/2026/09/sommaire-brevets-2027.html" },
+    { "id": "agen", "ville": "Agen", "dep": "47", "club": "ASPTT", "zone": "sud-ouest", "url": "https://www.aspttagencyclo.org/brm-2027/" },
+    { "id": "anglet", "ville": "Anglet", "dep": "64", "club": "Les Mailhouns", "zone": "sud-ouest", "url": "https://mailhouns.fr/brevet-de-randonneur-mondial/" },
+    { "id": "tarbes", "ville": "Tarbes", "dep": "65", "club": "CoDep65", "zone": "sud-ouest", "url": "https://www.codep65-ffvelo.fr/brm-codep65/" },
+    { "id": "bollene", "ville": "Bollène", "dep": "84", "club": "Beau Cyclo Bollénois", "zone": "plus-loin", "url": "https://bcbcyclotourismevttbollene.clubeo.com/page/calendrier-brm-2027.html" }
+  ],
+  "brevets": {
+    "200": { "bollene": "2027-02-20", "muret": "2027-03-13", "castanet": "2027-03-20", "bordeaux": "2027-04-03", "cahors": "2027-04-03", "tarbes": "2027-04-10", "lisle": "2027-04-10", "anglet": "2027-04-11", "agen": "2027-04-17" },
+    "300": { "bollene": "2027-03-20", "muret": "2027-04-03", "castanet": "2027-04-10", "bordeaux": "2027-04-24", "tarbes": "2027-04-24", "lisle": "2027-04-24", "anglet": "2027-05-09", "agen": "2027-05-15", "cahors": "2027-05-22" },
+    "400": { "bollene": "2027-04-10", "muret": "2027-04-23", "castanet": "2027-05-07", "lisle": "2027-05-07", "bordeaux": "2027-05-22", "tarbes": "2027-05-22", "anglet": "2027-05-29", "cahors": "2027-06-05", "agen": "2027-06-05" },
+    "600": { "bollene": "2027-05-15", "muret": "2027-05-28", "lisle": "2027-05-29", "castanet": "2027-06-05", "bordeaux": "2027-06-12", "tarbes": "2027-06-12", "cahors": "2027-06-19", "agen": "2027-06-26", "anglet": "2027-06-26" }
+  },
+  "departs": { "300-lisle": "Départ d’Albi" },
+  "evenements": [
+    {
+      "id": "bordeaux-saint-malo",
+      "start": "2027-05-12",
+      "end": "2027-05-16",
+      "titre": "Bordeaux Saint-Malo",
+      "lieu": "De Bordeaux à Saint-Malo",
+      "repere": "BRM 600 possible",
+      "resume": "Organisée par une société privée, hors calendrier fédéral, cette épreuve offre un parcours original à travers la France et ouvrira en 2027 la possibilité de valider un BRM 600.",
+      "url": "https://www.bordeauxsaintmalo.com/"
+    },
+    {
+      "id": "ardechoise",
+      "start": "2027-06-08",
+      "end": "2027-06-12",
+      "titre": "Ardéchoise 2027",
+      "lieu": "Ardèche",
+      "repere": "Parcours à la carte",
+      "resume": "Organisée depuis 1992, la 34ème édition de ce rassemblement cycliste propose des parcours à la carte à travers les montagnes de l’Ardèche.",
+      "url": "https://www.ardechoise.com/"
+    },
+    {
+      "id": "barriere-de-la-langue",
+      "start": "2027-06-19",
+      "end": "2027-06-27",
+      "titre": "La barrière de la langue",
+      "lieu": "De Libourne à Chambéry",
+      "repere": "1 500 km",
+      "resume": "7ème édition des Traversées de la France, aventure cyclotouriste sous l’égide de la FFCT mêlant sport et culture : 1 500 km le long de la frontière historique entre langue d’oïl et langue d’oc. Elle permet de valider un brevet de 400 km, 600 km ou 1 500 km.",
+      "url": "https://www.cyclo-club-montebourg-saint-germain-de-tournebut.com/longue-distance/2027/les-travers%C3%A9es-de-france-la-barri%C3%A8re-de-la-langue/"
+    },
+    {
+      "id": "ultra-tour-vercors-lure-ventoux",
+      "start": "2027-09-11",
+      "end": "2027-09-13",
+      "titre": "Ultra Tour Vercors Lure Ventoux",
+      "lieu": "Organisé par le club de Bollène (84)",
+      "repere": "BRM 600",
+      "resume": "Un beau défi à travers le plateau du Vercors (monté deux fois, par le col de la Bataille et le col de la Machine), la montagne de Lure (depuis la vallée du Jabron) et le Ventoux (depuis Sault). Version Randonneur (délai 40h00) ou Baroudeur (délai 60h00).",
+      "url": "https://bcbcyclotourismevttbollene.clubeo.com/page/calendrier-brm-2027.html"
+    }
+  ]
+}

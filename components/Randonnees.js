@@ -36,7 +36,7 @@ export default function Randonnees() {
       />
       <ExceptionRidesClient events={RANDONNEES} bcmf={bcmf} />
       <p className="text-xs text-gray-500 mt-6">
-        Dates annoncées ou prévisionnelles : à vérifier sur le site de l'organisateur. À partir de 200 km, voyez l'onglet « Ultra & endurance ».
+        Dates annoncées ou prévisionnelles : à vérifier sur le site de l'organisateur. À partir de 200 km, voyez l'onglet « Longue distance ».
       </p>
     </>
   )
