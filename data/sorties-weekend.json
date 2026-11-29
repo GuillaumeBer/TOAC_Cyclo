@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-11-13T21:54:51",
-  "horizonEnd": "2027-05-14",
+  "updatedAt": "2026-11-29T14:32:31",
+  "horizonEnd": "2027-05-30",
   "apercu": [
     {
       "id": "2027-W01|lherm",
@@ -29,16 +29,94 @@
       "fiabilite": "a_verifier"
     },
     {
+      "id": "2027-W09|ouverture-codep-09",
+      "date": "2027-03-06",
+      "titre": "Ouverture CODEP 09",
+      "organisateur": "CoDep 09 FFVélo / ACA Pamiers Cyclotourisme",
+      "federation": null,
+      "lieu_depart": null,
+      "disciplines": [
+        "route"
+      ],
+      "url": "https://acacyclopamiers.fr/",
+      "fiabilite": "a_verifier"
+    },
+    {
+      "id": "2027-W10|muret",
+      "date": "2027-03-13",
+      "titre": "BRM 200 km de Muret",
+      "organisateur": "Cyclos Randonneurs Murétains",
+      "federation": null,
+      "lieu_depart": "Muret",
+      "disciplines": [
+        "route"
+      ],
+      "url": "https://crmuret.org/brevet-randonneurs-mondiaux/",
+      "fiabilite": "a_verifier"
+    },
+    {
+      "id": "2027-W11|castanet-tolosan",
+      "date": "2027-03-20",
+      "titre": "BRM 200 km de Castanet",
+      "organisateur": "Cyclo Club Castanéen",
+      "federation": null,
+      "lieu_depart": "Castanet-Tolosan",
+      "disciplines": [
+        "route"
+      ],
+      "url": "https://www.ccc31.fr/event/brm-200-kms/",
+      "fiabilite": "a_verifier"
+    },
+    {
+      "id": "2027-W13|muret",
+      "date": "2027-04-03",
+      "titre": "BRM 300 km de Muret",
+      "organisateur": "Cyclo Randonneurs Murétains",
+      "federation": null,
+      "lieu_depart": "Muret",
+      "disciplines": [
+        "route"
+      ],
+      "url": "https://crmuret.org/brevet-randonneurs-mondiaux/",
+      "fiabilite": "a_verifier"
+    },
+    {
       "id": "2027-W13|garidech",
       "date": "2027-04-03",
       "titre": "Ô Gravel Occitanie 600",
-      "organisateur": "Ô Gravel",
+      "organisateur": "Association Ô Gravel",
       "federation": null,
       "lieu_depart": "Garidech",
       "disciplines": [
         "gravel"
       ],
-      "url": "https://velo-occitanie.fr/gravels/evenements-gravel-haute-garonne-31/o-gravel-occitanie-600-2027",
+      "url": "https://ogravel.com/",
+      "fiabilite": "a_verifier"
+    },
+    {
+      "id": "2027-W14|castanet-tolosan",
+      "date": "2027-04-10",
+      "titre": "BRM 300 de Castanet",
+      "organisateur": "Cyclo Club Castanéen",
+      "federation": null,
+      "lieu_depart": "Castanet-Tolosan",
+      "disciplines": [
+        "route"
+      ],
+      "url": "https://www.ccc31.fr/event/brm-300-kms/",
+      "fiabilite": "a_verifier"
+    },
+    {
+      "id": "2027-W14|lisle-sur-tarn",
+      "date": "2027-04-10",
+      "titre": "BRM 200 de Lisle-sur-Tarn",
+      "organisateur": "Les Dejantés",
+      "federation": null,
+      "lieu_depart": "Lisle-sur-Tarn",
+      "disciplines": [
+        "route"
+      ],
+      "url": "http://lesdejantes81.free.fr/calendrier2027.php",
       "fiabilite": "a_verifier"
     },
     {
@@ -55,66 +133,10 @@
       "fiabilite": "a_verifier"
     }
   ],
-  "windowStart": "2026-11-13",
-  "windowEnd": "2026-12-13",
+  "windowStart": "2026-11-29",
+  "windowEnd": "2026-12-27",
   "lastPeriodLabel": "vision longue",
   "sorties": [
-    {
-      "id": "2026-W46|toulouse",
-      "date": "2026-11-15",
-      "date_label": "Dimanche 15 novembre",
-      "horaires_label": "À partir de 08:00",
-      "heure_rdv": "08:00",
-      "heure_depart": null,
-      "titre": "Point café Stade Toulousain Cyclo",
-      "organisateur": "Stade Toulousain Cyclisme",
-      "federation": null,
-      "lieu_depart": "Toulouse",
-      "code_postal": "31200",
-      "adresse_depart": "Stade Ernest Wallon, 114 Rue des Troènes",
-      "maps_url": "https://maps.google.com/?q=Stade+Ernest+Wallon+114+Rue+des+Troenes+Toulouse+31200",
-      "disciplines": [
-        "route"
-      ],
-      "circuits": [],
-      "circuits_non_precises": 0,
-      "tarif_inscription": null,
-      "contact": null,
-      "url": "https://www.cyclotourisme-31.com/evenement-512-point-cafy-stade-toulousain-cyclo.html",
-      "statut": "maintenue",
-      "fiabilite": "a_verifier",
-      "preuve_date": "15/11/2026",
-      "distance_toulouse_km": 5.0,
-      "derniere_vue": "2026-11-13T21:46:36"
-    },
-    {
-      "id": "2026-W47|castelmaurou",
-      "date": "2026-11-22",
-      "date_label": "Dimanche 22 novembre",
-      "horaires_label": "À partir de 08:30",
-      "heure_rdv": "08:30",
-      "heure_depart": null,
-      "titre": "Point-Café Castelmaurou",
-      "organisateur": "Cyclo Club des Violettes Castelmaurou (FSGT 31)",
-      "federation": "FSGT",
-      "lieu_depart": "Castelmaurou",
-      "code_postal": "31180",
-      "adresse_depart": "Place de la Mairie, Castelmaurou",
-      "maps_url": "https://maps.google.com/?q=Place+de+la+Mairie+Castelmaurou+31180",
-      "disciplines": [
-        "route"
-      ],
-      "circuits": [],
-      "circuits_non_precises": 0,
-      "tarif_inscription": null,
-      "contact": null,
-      "url": "https://www.cyclotourisme-31.com/evenement-409-point-cafy-castelmaurou.html",
-      "statut": "maintenue",
-      "fiabilite": "a_verifier",
-      "preuve_date": "Le 22/11/2026 de 08h30 à 11h00",
-      "distance_toulouse_km": 13.0,
-      "derniere_vue": "2026-11-13T21:46:36"
-    },
     {
       "id": "2026-W49|castelginest",
       "date": "2026-12-06",
@@ -122,7 +144,7 @@
       "horaires_label": "À partir de 08:00",
       "heure_rdv": "08:00",
       "heure_depart": null,
-      "titre": "Point café Téléthon Castelginest",
+      "titre": "Point café Téléthon de Castelginest",
       "organisateur": "FSGT Cyclotourisme 31",
       "federation": "FSGT",
       "lieu_depart": "Castelginest",
@@ -139,9 +161,9 @@
       "url": "https://www.cyclotourisme-31.com/evenement-57-p-cafy-castelginest-ty-ly-thon-2026.html",
       "statut": "maintenue",
       "fiabilite": "a_verifier",
-      "preuve_date": "P. Café Castelginest - Téléthon 2026, dimanche 6 décembre 2026, 08:00 à 11:00",
+      "preuve_date": "Le 06/12/2026",
       "distance_toulouse_km": 10.0,
-      "derniere_vue": "2026-11-13T21:46:36"
+      "derniere_vue": "2026-11-29T12:33:25"
     },
     {
       "id": "2026-W49|cugnaux",
@@ -150,7 +172,7 @@
       "horaires_label": "À partir de 08:00",
       "heure_rdv": "08:00",
       "heure_depart": null,
-      "titre": "Point café Téléthon Cugnaux",
+      "titre": "Point café Téléthon de Cugnaux",
       "organisateur": null,
       "federation": "FSGT",
       "lieu_depart": "Cugnaux",
@@ -167,19 +189,19 @@
       "url": "https://www.cyclotourisme-31.com/evenement-385-point-cafy-cugnaux-ty-ly-thon-2026.html",
       "statut": "maintenue",
       "fiabilite": "a_verifier",
-      "preuve_date": "Dimanche 6 décembre 2026 (en-tête de la page). Le corps du texte dit « Dimanche 7 décembre 2026 », ce qui est incohérent : le 6/12/2026 est bien un dimanche.",
-      "distance_toulouse_km": null,
-      "derniere_vue": "2026-11-13T21:46:36"
+      "preuve_date": "06/12/2026",
+      "distance_toulouse_km": 10.0,
+      "derniere_vue": "2026-11-29T12:33:25"
     },
     {
       "id": "2026-W49|moissac",
       "date": "2026-12-06",
       "date_label": "Dimanche 6 décembre",
-      "horaires_label": "À partir de 09:00",
-      "heure_rdv": null,
+      "horaires_label": "À partir de 09:00 (RDV 07:45)",
+      "heure_rdv": "07:45",
       "heure_depart": "09:00",
-      "titre": "Rando Téléthon Moissac",
-      "organisateur": "Téléthon Force T Moissac",
+      "titre": "Rando Téléthon de Moissac",
+      "organisateur": "Téléthon Moissac",
       "federation": null,
       "lieu_depart": "Moissac",
       "code_postal": "82200",
@@ -224,14 +246,14 @@
         }
       ],
       "circuits_non_precises": 0,
-      "tarif_inscription": "à partir de 13 € (6 € pour les moins de 12 ans, selon la page de l'organisateur)",
-      "contact": "06 31 61 42 62 / telethondemoissac@gmail.com",
+      "tarif_inscription": "À partir de 13 € (6 € pour les moins de 12 ans) ; en ligne (HelloAsso) ou sur place dès 7h45",
+      "contact": "06 64 87 47 35 / telethondemoissac@gmail.com",
       "url": "https://www.telethon-moissac.fr/programs/rando-du-tlthon",
       "statut": "maintenue",
-      "fiabilite": "a_verifier",
-      "preuve_date": "Rando du Téléthon : 6 décembre 2026",
-      "distance_toulouse_km": 58.0,
-      "derniere_vue": "2026-11-13T21:46:36"
+      "fiabilite": "confirmee",
+      "preuve_date": "Rando du Télethon 06/12/2026",
+      "distance_toulouse_km": 63.0,
+      "derniere_vue": "2026-11-29T12:33:25"
     }
   ]
 }
