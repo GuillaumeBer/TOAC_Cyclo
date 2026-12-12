@@ -65,9 +65,9 @@ fichiers JSON du site en sont dérivés. Les sorties d'exception ont leur propre
 à sa première utilisation, `agent-sorties/exceptions.py` y reprend la sélection saisie à la main dans
 `data/activites.json`.
 
-L'agent écrit les sorties dans `data/` (lues au build) et dans `public/data/` (copie servie telle quelle). Les pages
-`/sorties` et l'accueil relisent `/data/sorties-weekend.json` et `/data/activites.json` au chargement : sur OVH, ces
-deux fichiers peuvent donc être mis à jour sans reconstruire tout le site.
+L'agent écrit les sorties dans `data/` (lues au build) et dans `public/data/` (copie servie telle quelle). Seule la
+page `/sorties` relit `/data/sorties-weekend.json` et `/data/activites.json` au chargement : sur OVH, mettre à jour ces
+deux fichiers suffit pour elle. L'accueil utilise les données intégrées au build et demande une reconstruction du site.
 
 ## Déploiement
 
