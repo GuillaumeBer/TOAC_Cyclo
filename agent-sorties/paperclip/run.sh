@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Met à jour les sorties avec l'agent Paperclip (agy + Gemini Helium).
 # Usage : agent-sorties/paperclip/run.sh ["4 prochaines semaines"]
-# Variables : AGY_MODEL (défaut gemini-helium-high), AGY_FLAGS (défaut --mode auto), PYTHON (défaut python3).
+# Variables : AGY_MODEL (défaut gemini-helium-high), AGY_FLAGS (défaut --mode auto), PYTHON (défaut python3), HORIZON=0 (sans repérage à 6 mois).
 # Commite et pousse les deux sorties-weekend.json (jamais autre chose) sur PUSH_BRANCH, à définir explicitement :
 # main déclenche le déploiement OVH ; une autre branche (ex. sorties-auto, recréée depuis main à chaque run) se relit avant fusion. PUSH=0 pour désactiver.
 # À lancer depuis un clone dédié au serveur, sans modification locale.
@@ -38,19 +38,37 @@ mkdir -p "$OUT"
 export SSH_TTY="${SSH_TTY:-/dev/pts/0}"
 agy login --status >/dev/null 2>&1 || { echo "agy non connecté : lancer 'agy login' sur ce serveur." >&2; exit 2; }
 
-rm -f "$RESULT"
-"$PY" agent-sorties/agent.py preparer --periode "$PERIODE" > "$OUT/prepare.json"
+# passe PERIODE BRIEF ENTREE SORTIE : prépare, fait travailler l'agent, valide son JSON puis ingère.
+passe() {
+  local periode="$1" brief="$2" entree="$3" sortie="$4"
+  rm -f "$sortie"
+  "$PY" agent-sorties/agent.py preparer --periode "$periode" > "$entree"
+  # shellcheck disable=SC2086
+  agy -p "$(cat "$brief")" --model "${AGY_MODEL:-gemini-helium-high}" ${AGY_FLAGS:---mode auto} \
+    --print-timeout "${AGY_TIMEOUT:-3600s}"
+  [ -s "$sortie" ] || { echo "Pas de $sortie : l'agent n'a rien produit, rien n'est ingéré." >&2; exit 3; }
+  "$PY" -c "import json,sys; d=json.load(open(sys.argv[1],encoding='utf-8')); assert isinstance(d.get('sorties'),list)" "$sortie" \
+    || { echo "JSON invalide ou sans 'sorties' : $sortie." >&2; exit 4; }
+  "$PY" agent-sorties/agent.py ingerer --periode "$periode" --fichier "$sortie"
+}
 
-# shellcheck disable=SC2086
-agy -p "$(cat agent-sorties/paperclip/brief.md)" \
-  --model "${AGY_MODEL:-gemini-helium-high}" ${AGY_FLAGS:---mode auto} \
-  --print-timeout "${AGY_TIMEOUT:-3600s}"
+passe "$PERIODE" agent-sorties/paperclip/brief.md "$OUT/prepare.json" "$RESULT"
 
-[ -s "$RESULT" ] || { echo "Pas de $RESULT : l'agent n'a rien produit, rien n'est ingéré." >&2; exit 3; }
-"$PY" -c "import json,sys; d=json.load(open(sys.argv[1],encoding='utf-8')); assert isinstance(d.get('sorties'),list)" "$RESULT" \
-  || { echo "JSON invalide ou sans 'sorties'." >&2; exit 4; }
-
-"$PY" agent-sorties/agent.py ingerer --periode "$PERIODE" --fichier "$RESULT"
+# Vision longue (jusqu'à 26 semaines) : repérage allégé par tranches de 8 semaines, comme `rechercher`. HORIZON=0 pour l'éviter.
+if [ "${HORIZON:-1}" = 1 ] && [ "$PERIODE" = "4 prochaines semaines" ]; then
+  while IFS= read -r longue; do
+    [ -n "$longue" ] || continue
+    echo "--- Vision longue : $longue ---"
+    passe "$longue" agent-sorties/paperclip/brief-horizon.md "$OUT/prepare-horizon.json" "$OUT/result-horizon.json"
+  done < <("$PY" -c "
+import sys, datetime
+sys.path.insert(0, 'agent-sorties')
+import agent
+from periode import parse_periode
+for p in agent.horizon_periodes(datetime.date.today(), parse_periode('4 prochaines semaines').end):
+    print(f'{p.start}/{p.end}')
+")
+fi
 
 "$PY" -c "import json,sys; d=json.load(open(sys.argv[1],encoding='utf-8')); assert d.get('sorties') is not None and d.get('updatedAt')" "${FILES[0]}" \
   || { echo "Fichier publié invalide : pas de commit." >&2; exit 6; }
