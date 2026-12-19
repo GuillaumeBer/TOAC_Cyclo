@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Met à jour les sorties avec l'agent Paperclip (agy + Gemini Helium).
 # Usage : agent-sorties/paperclip/run.sh ["4 prochaines semaines"]
-# Variables : AGY_MODEL (défaut gemini-helium-high), AGY_FLAGS (défaut --mode auto), PYTHON (défaut python3), HORIZON=0 (sans repérage à 6 mois), BASE_REF (défaut origin/main : base de la branche de relecture, pour tester avant fusion).
+# Variables : AGY_MODEL (défaut gemini-helium-high), AGY_FLAGS (défaut --mode auto), PYTHON (défaut python3), HORIZON=0|force (repérage à 6 mois : défaut 1 fois / HORIZON_JOURS=14 jours), BASE_REF (défaut origin/main : base de la branche de relecture, pour tester avant fusion).
 # Commite et pousse les deux sorties-weekend.json (jamais autre chose) sur PUSH_BRANCH, à définir explicitement :
 # main déclenche le déploiement OVH ; une autre branche (ex. sorties-auto, recréée depuis main à chaque run) se relit avant fusion. PUSH=0 pour désactiver.
 # À lancer depuis un clone dédié au serveur, sans modification locale.
@@ -54,8 +54,17 @@ passe() {
 
 passe "$PERIODE" agent-sorties/paperclip/brief.md "$OUT/prepare.json" "$RESULT"
 
-# Vision longue (jusqu'à 26 semaines) : repérage allégé par tranches de 8 semaines, comme `rechercher`. HORIZON=0 pour l'éviter.
-if [ "${HORIZON:-1}" = 1 ] && [ "$PERIODE" = "4 prochaines semaines" ]; then
+# Vision longue (jusqu'à 26 semaines) : repérage allégé par tranches de 8 semaines, comme `rechercher`.
+# Fait au plus une fois tous les HORIZON_JOURS jours (défaut 14), date du dernier repérage réussi dans $OUT/horizon.last.
+# HORIZON=0 pour l'éviter, HORIZON=force pour l'imposer.
+STAMP="$OUT/horizon.last"
+horizon_du() {
+  [ "${HORIZON:-1}" = force ] && return 0
+  [ "${HORIZON:-1}" = 1 ] || return 1
+  [ -f "$STAMP" ] || return 0
+  [ $(( $(date +%s) - $(cat "$STAMP") )) -ge $(( ${HORIZON_JOURS:-14} * 86400 - 43200 )) ]
+}
+if [ "$PERIODE" = "4 prochaines semaines" ] && horizon_du; then
   while IFS= read -r longue; do
     [ -n "$longue" ] || continue
     echo "--- Vision longue : $longue ---"
@@ -68,6 +77,9 @@ from periode import parse_periode
 for p in agent.horizon_periodes(datetime.date.today(), parse_periode('4 prochaines semaines').end):
     print(f'{p.start}/{p.end}')
 ")
+  date +%s > "$STAMP"
+else
+  echo "Vision longue ignorée (dernier repérage il y a moins de ${HORIZON_JOURS:-14} jours, ou HORIZON=0)."
 fi
 
 "$PY" -c "import json,sys; d=json.load(open(sys.argv[1],encoding='utf-8')); assert d.get('sorties') is not None and d.get('updatedAt')" "${FILES[0]}" \
