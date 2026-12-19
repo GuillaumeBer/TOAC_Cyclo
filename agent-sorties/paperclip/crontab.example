@@ -1,10 +1,10 @@
 # À installer sur sorare-bot avec `crontab -e` (utilisateur paperclip), après avoir adapté DEPOT.
-# Lundi 8h et jeudi 20h, heure de Paris. run.sh commite et pousse sur main (voir ses variables PUSH et PUSH_BRANCH).
+# Lundi 8h et jeudi 20h, heure de Paris. run.sh commite et pousse sur PUSH_BRANCH (voir ses variables PUSH et PUSH_BRANCH).
 CRON_TZ=Europe/Paris
 PATH=/home/paperclip/.local/bin:/usr/local/bin:/usr/bin:/bin
 DEPOT=/home/paperclip/TOAC_Cyclo
-# Choix explicite : main = mise en ligne directe (déploiement OVH). Mettre sorties-auto pour relire avant fusion.
-PUSH_BRANCH=main
+# Choix explicite : sorties-auto = branche à relire puis fusionner ; main = mise en ligne directe (déploiement OVH).
+PUSH_BRANCH=sorties-auto
 
 0 8  * * 1 cd $DEPOT && agent-sorties/paperclip/run.sh >> agent-sorties/output/cron.log 2>&1
 0 20 * * 4 cd $DEPOT && agent-sorties/paperclip/run.sh >> agent-sorties/output/cron.log 2>&1
