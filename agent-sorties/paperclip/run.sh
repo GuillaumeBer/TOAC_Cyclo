@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Met à jour les sorties avec l'agent Paperclip (agy + Gemini Helium).
 # Usage : agent-sorties/paperclip/run.sh ["4 prochaines semaines"]
-# Variables : AGY_MODEL (défaut gemini-helium-high), AGY_FLAGS (défaut --mode auto), PYTHON (défaut python3), HORIZON=0 (sans repérage à 6 mois).
+# Variables : AGY_MODEL (défaut gemini-helium-high), AGY_FLAGS (défaut --mode auto), PYTHON (défaut python3), HORIZON=0 (sans repérage à 6 mois), BASE_REF (défaut origin/main : base de la branche de relecture, pour tester avant fusion).
 # Commite et pousse les deux sorties-weekend.json (jamais autre chose) sur PUSH_BRANCH, à définir explicitement :
 # main déclenche le déploiement OVH ; une autre branche (ex. sorties-auto, recréée depuis main à chaque run) se relit avant fusion. PUSH=0 pour désactiver.
 # À lancer depuis un clone dédié au serveur, sans modification locale.
@@ -18,13 +18,13 @@ FILES=(data/sorties-weekend.json public/data/sorties-weekend.json)
 if [ "${PUSH:-1}" = 1 ]; then
   [ -n "$BRANCH" ] || { echo "PUSH_BRANCH non défini (ex. main ou sorties-auto) : abandon." >&2; exit 5; }
   [ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "Modifications locales présentes : abandon." >&2; exit 5; }
-  git fetch -q origin main
+  git fetch -q origin
   if [ "$BRANCH" = main ]; then
     [ "$(git rev-parse --abbrev-ref HEAD)" = main ] || git checkout -q main
     git merge -q --ff-only origin/main
   else
     # Branche de relecture : repartie de main à chaque run (les données sont régénérées sur toute la fenêtre).
-    git checkout -q -B "$BRANCH" origin/main
+    git checkout -q -B "$BRANCH" "${BASE_REF:-origin/main}"
   fi
 fi
 
