@@ -867,7 +867,7 @@ def publier_site(depuis: str | None = None, jusqu_a: str | None = None) -> tuple
     window = rolling_weeks(now.date(), 4)
     min_date = depuis if depuis is not None else window.start.isoformat()
     max_date = jusqu_a if jusqu_a is not None else window.end.isoformat()
-    sorties = [s for s in db.all_retenues(depuis=min_date, jusqu_a=max_date) if s.get("federation") != "autre"]
+    sorties = [s for s in db.all_retenues(depuis=min_date, jusqu_a=max_date) if s.get("federation") != "autre" and not is_ultra(s)]
     if depuis is None:
         sorties = [s for s in sorties if not is_past_sortie(s, now)]
     last_search = db.last_search_info()
@@ -934,7 +934,7 @@ def publier_site(depuis: str | None = None, jusqu_a: str | None = None) -> tuple
             "fiabilite": s.get("fiabilite") or "a_verifier",
         }
         for s in db.all_retenues(depuis=horizon_start, jusqu_a=horizon_end)
-        if s.get("statut") != "annulee" and s.get("federation") != "autre"
+        if s.get("statut") != "annulee" and s.get("federation") != "autre" and not is_ultra(s)
     ]
 
     payload = {
