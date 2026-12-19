@@ -29,6 +29,27 @@ Dresse la liste des clubs de cyclotourisme de Toulouse et des communes situées 
 Une sortie trouvée sur le site d'un club doit être rattachée à sa fédération (logo, mention d'affiliation, calendrier fédéral) ;
 sans indice, garde-la « à vérifier ».
 
+### Clubs déjà repérés (vérifiés le 19 décembre 2026)
+
+Avec une page qui recense les sorties ou le calendrier :
+- Cyclo Randonneurs Murétains (FFVélo, Muret) : https://crmuret.org/ (brevets BRM, randonnées ; dates 2026 et 2027 en ligne)
+- Cyclo Salvetain (La Salvetat-Saint-Gilles, calendrier FSGT) : http://www.cyclosalvetain.com/calendrier.html (nombreuses dates 2026 et 2027, avec le calendrier FSGT en PDF)
+- Capitole Vélo Club Castelginest : https://cvcc.fr/?cat=4 (« Agenda des sorties ») et https://cvcc.fr/?page_id=466 (sorties dominicales)
+- Rieumes Vélo (FFVélo, point café de Rieumes) : http://rieumes.cyclo.free.fr/calendrier.htm
+- Seysses Vélo Club : https://www.seysses-velo-club.fr/ (rubrique « En savoir plus » : rando annuelle La Seyssoise, sorties resto)
+
+Site joignable, mais aucun calendrier daté 2026 ou 2027 repéré (à regarder malgré tout, les clubs les mettent à jour à l'approche de l'événement) :
+- US Aucamville : http://cyclo.aucamville.31.free.fr/Calendrier.html
+- Castelnau Cyclo Club : http://castelnaucc.free.fr/
+- CPRS Labarthe Cyclo : https://www.cprslabarthe.fr/ et CPRS Pins-Justaret : https://www.cprs.fr/
+- Vélo Club Larrassien : http://veloclub.larra.free.fr/site/ (randonnée annuelle Jean-Louis Serres)
+
+Clubs connus dont le site n'a pas été trouvé ou ne répond pas : chercher leurs sorties sur les calendriers fédéraux et par recherche web.
+Guidon Lhermois (Lherm, FSGT : ses points café figurent au calendrier FSGT 31), US Colomiers Cyclotourisme (FFVélo, rallye de la Colombe annoncé sur le site du comité 31),
+Blagnac Cyclotourisme / Vélo Club Blagnacais, Amicale cycliste de Tournefeuille, Balma Olympique Cyclotourisme, Club Cyclo Passion Bruguières, Vélo Club Bruguières,
+Cyclo Club Pibracais, Cyclo Club Lauragais, Pinsaguel Cyclo Club, Cyclo Salles-sur-Garonne, Vélo Club Mondonvillois, Cyclo Club des Violettes (Castelmaurou).
+Les noms de clubs viennent d'annuaires non officiels et peuvent être périmés. L'annuaire fait foi sur https://haute-garonne.ffvelo.fr/ et sur le calendrier FSGT 31.
+
 ## Gravel et VTT
 
 - https://www.gravelpassion.fr/evenements-calendrier-gravel/ (calendrier gravel)
