@@ -936,6 +936,9 @@ def publier_site(depuis: str | None = None, jusqu_a: str | None = None) -> tuple
         for s in db.all_retenues(depuis=horizon_start, jusqu_a=horizon_end)
         if s.get("statut") != "annulee" and s.get("federation") != "autre" and not is_ultra(s)
     ]
+    # Une même sortie repérée sous deux communes (ex. « Pins à Vélo » à Villate et à Pins-Justaret) ne s'affiche qu'une fois.
+    seen_apercu = set()
+    apercu = [a for a in apercu if not ((k := (a["date"], tracking.slug(a["titre"]))) in seen_apercu or seen_apercu.add(k))]
 
     payload = {
         "updatedAt": db._now(),
