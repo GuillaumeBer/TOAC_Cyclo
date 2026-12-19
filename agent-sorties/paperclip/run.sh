@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Met à jour les sorties avec l'agent Paperclip (agy + Gemini Helium).
 # Usage : agent-sorties/paperclip/run.sh ["4 prochaines semaines"]
-# Variables : AGY_MODEL (défaut gemini-helium-high), AGY_FLAGS (défaut --mode auto), PYTHON (défaut python3), HORIZON=0|force (repérage à 6 mois : défaut 1 fois / HORIZON_JOURS=14 jours), BASE_REF (défaut origin/main : base de la branche de relecture, pour tester avant fusion).
+# Variables : AGY_MODEL (défaut gemini-helium-high), AGY_FLAGS (défaut --mode auto), PYTHON (défaut python3), ALERT_CMD (commande appelée avec le message en cas d'échec), HORIZON=0|force (repérage à 6 mois : défaut 1 fois / HORIZON_JOURS=14 jours), BASE_REF (défaut origin/main : base de la branche de relecture, pour tester avant fusion).
 # Commite et pousse les deux sorties-weekend.json (jamais autre chose) sur PUSH_BRANCH, à définir explicitement :
 # main déclenche le déploiement OVH ; une autre branche (ex. sorties-auto, recréée depuis main à chaque run) se relit avant fusion. PUSH=0 pour désactiver.
 # À lancer depuis un clone dédié au serveur, sans modification locale.
@@ -12,6 +12,20 @@ if [ -z "${RUN_SH_COPY:-}" ]; then
   RUN_SH_COPY=1 RUN_SH_ROOT="$ROOT" exec bash "$TMP" "$@"
 fi
 cd "$RUN_SH_ROOT"
+OUT=agent-sorties/output
+mkdir -p "$OUT"
+# Journal d'état et alerte : $OUT/last-status.txt, et ALERT_CMD (commande facultative, reçoit le message en $1) en cas d'échec.
+fin() {
+  local rc=$?
+  if [ "$rc" -eq 0 ]; then
+    echo "$(date -Is) ok" > "$OUT/last-status.txt"
+  else
+    local msg="Agent sorties TOAC : échec (code $rc) le $(date -Is) sur $(hostname). Journal : agent-sorties/output/cron.log"
+    echo "$msg" > "$OUT/last-status.txt"
+    [ -z "${ALERT_CMD:-}" ] || $ALERT_CMD "$msg" || true
+  fi
+}
+trap fin EXIT
 BRANCH="${PUSH_BRANCH:-}"
 FILES=(data/sorties-weekend.json public/data/sorties-weekend.json)
 
@@ -30,9 +44,7 @@ fi
 
 PERIODE="${1:-4 prochaines semaines}"
 PY="${PYTHON:-python3}"
-OUT=agent-sorties/output
 RESULT="$OUT/antigravity-result.json"
-mkdir -p "$OUT"
 
 # agy ne se reconnaît connecté que si SSH_TTY est défini (constaté sur sorare-bot).
 export SSH_TTY="${SSH_TTY:-/dev/pts/0}"
@@ -84,6 +96,17 @@ fi
 
 "$PY" -c "import json,sys; d=json.load(open(sys.argv[1],encoding='utf-8')); assert d.get('sorties') is not None and d.get('updatedAt')" "${FILES[0]}" \
   || { echo "Fichier publié invalide : pas de commit." >&2; exit 6; }
+
+# Garde-fou : on ne publie pas un fichier qui perd plus de 60 % de ses sorties par rapport à la version en ligne.
+if [ "${PUSH:-1}" = 1 ] && git cat-file -e "HEAD:${FILES[0]}" 2>/dev/null; then
+  git show "HEAD:${FILES[0]}" > "$OUT/avant.json"
+  "$PY" - "$OUT/avant.json" "${FILES[0]}" <<'PYEOF' || { echo "Le fichier perd trop de sorties : publication annulée (voir $OUT/avant.json)." >&2; exit 7; }
+import json, sys
+n = lambda p: (lambda d: sum(len(d.get(k) or []) for k in ("sorties", "apercu")))(json.load(open(p, encoding="utf-8")))
+avant, apres = n(sys.argv[1]), n(sys.argv[2])
+sys.exit(0 if avant < 5 or apres >= 0.4 * avant else 1)
+PYEOF
+fi
 
 if [ "${PUSH:-1}" = 1 ]; then
   git add -- "${FILES[@]}"

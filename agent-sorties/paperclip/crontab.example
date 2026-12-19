@@ -3,8 +3,9 @@
 CRON_TZ=Europe/Paris
 PATH=/home/paperclip/.local/bin:/usr/local/bin:/usr/bin:/bin
 DEPOT=/home/paperclip/TOAC_Cyclo
-# Choix explicite : sorties-auto = branche à relire puis fusionner ; main = mise en ligne directe (déploiement OVH).
-PUSH_BRANCH=sorties-auto
+# Choix explicite : main = mise en ligne automatique (le push déclenche le déploiement OVH) ; sorties-auto = branche à relire avant fusion.
+PUSH_BRANCH=main
+# ALERT_CMD=/home/paperclip/bin/alerte.sh   # facultatif : commande appelée avec le message en cas d'échec
 
 0 8  * * 1 cd $DEPOT && agent-sorties/paperclip/run.sh >> agent-sorties/output/cron.log 2>&1
 0 20 * * 4 cd $DEPOT && agent-sorties/paperclip/run.sh >> agent-sorties/output/cron.log 2>&1
