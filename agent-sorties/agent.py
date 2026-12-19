@@ -91,6 +91,7 @@ Méthode :
   souvent plusieurs, liste-les tous. Ignore les parcours de marche.
 - Pour l'"url", donne la page de la sortie elle-même quand elle existe, pas une page de liste ou d'accueil.
 - Les interclubs FSGT sont ouverts à tous : type "ouverte".
+- Écarte les événements de 200 km et plus (brevets BRM 200/300/400/600, raids ultra) : ils sont hors périmètre.
 - PÉRIMÈTRE : ne retiens que les événements organisés ou labellisés par la FFVélo (anciennement FFCT), la FSGT ou l'UFOLEP :
   figurant au calendrier d'une de ces fédérations (comité départemental, ligue, national), ou annoncés par un club affilié sur son
   propre site. Écarte les balades d'associations non fédérales (associations de mobilité douce, municipalités, téléthons, comités
@@ -205,8 +206,20 @@ def parse_result(text: str) -> dict:
     return json.loads(raw)
 
 
+ULTRA_MIN_KM = 200  # BRM et grands raids : hors périmètre de la page Sorties
 MAX_DISTANCE_KM = 65  # rayon autour de Toulouse (tolérance sur l'estimation)
 KEPT_TYPES = {"ouverte"}  # seulement les événements ouverts à tous
+
+
+ULTRA_RE = re.compile(r"\b(?:BRM|BRA|brevet|audax)\D{0,12}(\d{3,4})\b|\b(\d{3,4})\s*km\b", re.I)
+
+
+def is_ultra(s: dict) -> bool:
+    """Événement de 200 km et plus (BRM, grands raids) : jamais publié ici, ils relèvent de la section Longue distance."""
+    kms = [c["distance_km"] for c in s.get("circuits") or [] if c.get("distance_km")]
+    if kms:
+        return min(kms) >= ULTRA_MIN_KM
+    return any(int(g) >= ULTRA_MIN_KM for m in ULTRA_RE.finditer(s.get("titre") or "") for g in m.groups() if g)
 
 
 def filter_sorties(sorties: list[dict], periode: Periode) -> tuple[list[dict], list[tuple[dict, str]]]:
@@ -223,6 +236,8 @@ def filter_sorties(sorties: list[dict], periode: Periode) -> tuple[list[dict], l
             rejected.append((s, f"type {s.get('type')!r}"))
         elif (d := s.get("distance_toulouse_km")) is not None and d > MAX_DISTANCE_KM:
             rejected.append((s, f"à {d} km de Toulouse"))
+        elif is_ultra(s):
+            rejected.append((s, f"événement de {ULTRA_MIN_KM} km ou plus"))
         else:
             kept.append(s)
     return kept, rejected
