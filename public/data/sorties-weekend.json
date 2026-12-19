@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T20:32:38",
+  "updatedAt": "2026-12-19T20:59:51",
   "horizonEnd": "2027-06-19",
   "apercu": [
     {
@@ -45,13 +45,13 @@
       "id": "2027-W05|eaunes",
       "date": "2027-02-07",
       "titre": "Concentration Hivernale",
-      "organisateur": "Cyclo Randonneurs Murétains",
+      "organisateur": "Cyclos Randonneurs Murétains",
       "federation": null,
       "lieu_depart": "Eaunes",
       "disciplines": [
         "route"
       ],
-      "url": "https://crmuret.org/wp-content/uploads/2026/12/Calendrier-2027.pdf",
+      "url": "https://crmuret.org/concentration-hivernale/",
       "fiabilite": "confirmee"
     },
     {
@@ -91,6 +91,19 @@
         "route"
       ],
       "url": "https://www.cyclotourisme-31.com/evenement-514-point-cafy-aussonne.html",
+      "fiabilite": "confirmee"
+    },
+    {
+      "id": "2027-W07|aubiet",
+      "date": "2027-02-21",
+      "titre": "Point Café Aubiet",
+      "organisateur": "Foyer Rural section Cyclo",
+      "federation": null,
+      "lieu_depart": "Aubiet",
+      "disciplines": [
+        "route"
+      ],
+      "url": "https://codep32-ffvelo.blogspot.com/p/calendrier_13.html",
       "fiabilite": "confirmee"
     },
     {
@@ -153,8 +166,7 @@
       "federation": null,
       "lieu_depart": "Mondonville",
       "disciplines": [
-        "route",
-        "gravel"
+        "route"
       ],
       "url": "https://www.cyclotourisme-31.com/evenement-71-mondonville.html",
       "fiabilite": "confirmee"
@@ -261,7 +273,7 @@
         "route"
       ],
       "url": "https://ariege.ffvelo.fr/wp-content/uploads/sites/51/2026/11/calendrier-manifestations-CODEP09-2027-1.pdf",
-      "fiabilite": "confirmee"
+      "fiabilite": "a_verifier"
     },
     {
       "id": "2027-W14|cugnaux",
@@ -369,6 +381,46 @@
       "fiabilite": "a_verifier"
     },
     {
+      "id": "2027-W19|gimont",
+      "date": "2027-05-16",
+      "titre": "La Gimontoise",
+      "organisateur": "U.S. Gimont",
+      "federation": null,
+      "lieu_depart": "Gimont",
+      "disciplines": [
+        "route",
+        "vtt"
+      ],
+      "url": "https://drive.google.com/file/d/1zgxy0TJpHJo5kgGe5gWdP1Y2S1kfDBGa/view?usp=sharing",
+      "fiabilite": "a_verifier"
+    },
+    {
+      "id": "2027-W19|simorre",
+      "date": "2027-05-16",
+      "titre": "Mai à Vélo",
+      "organisateur": "Guidon Simorrain",
+      "federation": null,
+      "lieu_depart": "Simorre",
+      "disciplines": [
+        "route"
+      ],
+      "url": "https://drive.google.com/file/d/1zgxy0TJpHJo5kgGe5gWdP1Y2S1kfDBGa/view?usp=sharing",
+      "fiabilite": "a_verifier"
+    },
+    {
+      "id": "2027-W20|simorre",
+      "date": "2027-05-17",
+      "titre": "Point Café Chapelle de Saintes",
+      "organisateur": "Le Guidon Simorrain",
+      "federation": null,
+      "lieu_depart": "Simorre",
+      "disciplines": [
+        "route"
+      ],
+      "url": "https://drive.google.com/file/d/1zgxy0TJpHJo5kgGe5gWdP1Y2S1kfDBGa/view?usp=sharing",
+      "fiabilite": "a_verifier"
+    },
+    {
       "id": "2027-W20|lherm",
       "date": "2027-05-23",
       "titre": "Randonnée Lhermoise",
@@ -412,7 +464,7 @@
       "id": "2027-W21|plaisance-du-touch",
       "date": "2027-05-30",
       "titre": "La Plaisançoise",
-      "organisateur": "CoDep 31 FFVélo",
+      "organisateur": "Cyclisme Plaisance",
       "federation": null,
       "lieu_depart": "Plaisance-du-Touch",
       "disciplines": [
@@ -431,7 +483,7 @@
       "disciplines": [
         "route"
       ],
-      "url": "https://www.cyclotourisme82-ffct.fr/les-evenements/liste-simple/event/288:randonnee-feminine-olympe-de-gouges",
+      "url": "https://cyclotourisme82-ffct.fr/les-evenements/liste-simple/event/288:randonnee-feminine-olympe-de-gouges",
       "fiabilite": "a_verifier"
     },
     {
@@ -451,7 +503,7 @@
       "id": "2027-W22|gardouch",
       "date": "2027-06-06",
       "titre": "Concentration Vélauragaise",
-      "organisateur": "CoDep 31 FFVélo",
+      "organisateur": "Gardouch Europall Cyclos",
       "federation": null,
       "lieu_depart": "Gardouch",
       "disciplines": [
@@ -470,7 +522,7 @@
       "disciplines": [
         "route"
       ],
-      "url": "https://www.cyclotourisme-31.com/evenement-102-castelmaurou.html",
+      "url": "https://www.ccv-castelmaurou.com/evenements/2027/06/13/interclub-castelmaurou-33eme-randonnee-yannick-genestal-2535451",
       "fiabilite": "a_verifier"
     },
     {
@@ -483,7 +535,21 @@
       "disciplines": [
         "route"
       ],
-      "url": "https://www.cyclotourisme82-ffct.fr/les-evenements/liste-simple/event/289:7-eme-journee-albert-laboup",
+      "url": "https://cyclotourisme82-ffct.fr/les-evenements/liste-simple/event/289:7-eme-journee-albert-laboup",
+      "fiabilite": "a_verifier"
+    },
+    {
+      "id": "2027-W23|simorre",
+      "date": "2027-06-13",
+      "titre": "La Simorraine et Raid VTT en Astarac",
+      "organisateur": "Le Guidon Simorrain",
+      "federation": null,
+      "lieu_depart": "Simorre",
+      "disciplines": [
+        "route",
+        "vtt"
+      ],
+      "url": "https://drive.google.com/file/d/1zgxy0TJpHJo5kgGe5gWdP1Y2S1kfDBGa/view?usp=sharing",
       "fiabilite": "a_verifier"
     }
   ],
@@ -503,8 +569,8 @@
       "federation": "FFVélo",
       "lieu_depart": "Rieumes",
       "code_postal": "31370",
-      "adresse_depart": "1 place d'Armes, 31370 Rieumes",
-      "maps_url": "https://maps.google.com/?q=1+place+d+Armes+31370+Rieumes",
+      "adresse_depart": "1 place d'Armes",
+      "maps_url": "https://maps.google.com/?q=1+place+d+Armes+Rieumes+31370",
       "disciplines": [
         "route"
       ],
@@ -519,14 +585,14 @@
         }
       ],
       "circuits_non_precises": 0,
-      "tarif_inscription": "Licenciés : gratuit (adulte et -18 ans) ; non-licenciés : 3 € (adulte), 1 € (-18 ans)",
-      "contact": "Sébastien Clamens — 06 84 61 43 78 / sebastien.clamens0814@orange.fr",
+      "tarif_inscription": "Gratuit licenciés FFVélo ; non-licenciés : 3 € adulte, 1 € moins de 18 ans",
+      "contact": "Sébastien Clamens – sebastien.clamens0814@orange.fr – 06 84 61 43 78",
       "url": "https://veloenfrance.fr/randonnee/point-cafe-janvier-2027-1",
       "statut": "maintenue",
       "fiabilite": "a_verifier",
       "preuve_date": "03/01/2027 : Point café",
       "distance_toulouse_km": 34.0,
-      "derniere_vue": "2026-12-19T20:08:38"
+      "derniere_vue": "2026-12-19T20:40:05"
     },
     {
       "id": "2027-W01|lherm",
@@ -540,21 +606,21 @@
       "federation": "FSGT",
       "lieu_depart": "Lherm",
       "code_postal": "31600",
-      "adresse_depart": "Impasse face à la pharmacie, Avenue de Gascogne, 31600 Lherm",
-      "maps_url": "https://maps.google.com/?q=Impasse+face+a+la+pharmacie+Avenue+de+Gascogne+31600+Lherm",
+      "adresse_depart": "Impasse face à la pharmacie, avenue de Gascogne",
+      "maps_url": "https://maps.google.com/?q=Impasse+face+a+la+pharmacie+avenue+de+Gascogne+Lherm+31600",
       "disciplines": [
         "route"
       ],
       "circuits": [],
       "circuits_non_precises": 0,
       "tarif_inscription": "Gratuit",
-      "contact": null,
+      "contact": "Pascal Selli – 06 15 18 01 95 – sellipascal@gmail.com",
       "url": "https://www.cyclotourisme-31.com/evenement-342-point-cafy-guidon-lhermois.html",
       "statut": "maintenue",
       "fiabilite": "a_verifier",
       "preuve_date": "Le 10/01/2027 de 08h00 à 11h00",
-      "distance_toulouse_km": 27.0,
-      "derniere_vue": "2026-12-19T20:08:38"
+      "distance_toulouse_km": 26.0,
+      "derniere_vue": "2026-12-19T20:40:05"
     },
     {
       "id": "2027-W02|bruguieres",
@@ -568,21 +634,21 @@
       "federation": "FSGT",
       "lieu_depart": "Bruguières",
       "code_postal": "31150",
-      "adresse_depart": "Salle de l'âge d'or, Place de la République, 31150 Bruguières",
-      "maps_url": "https://maps.google.com/?q=Salle+de+l+age+d+or+Place+de+la+Republique+31150+Bruguieres",
+      "adresse_depart": "Salle de l'Âge d'Or, place de la République",
+      "maps_url": "https://maps.google.com/?q=Salle+de+l+Age+d+Or+place+de+la+Republique+Bruguieres+31150",
       "disciplines": [
         "route"
       ],
       "circuits": [],
       "circuits_non_precises": 0,
       "tarif_inscription": "Gratuit",
-      "contact": null,
+      "contact": "Jean-Roger Baque – 06 13 30 97 60 – baquejeanroger@gmail.com",
       "url": "https://www.cyclotourisme-31.com/evenement-54-point-cafy-cyclo-passion-bruguiy-res.html",
       "statut": "maintenue",
       "fiabilite": "a_verifier",
       "preuve_date": "Le 17/01/2027 de 08h00 à 11h00",
       "distance_toulouse_km": 14.0,
-      "derniere_vue": "2026-12-19T20:08:38"
+      "derniere_vue": "2026-12-19T20:40:05"
     }
   ]
 }
