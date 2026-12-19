@@ -3,7 +3,9 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Calendar, Clock, MapPin, ExternalLink, CheckCircle2, Info, Route, Euro, Users, Filter, ChevronRight, ChevronDown, RotateCcw, Shield, Bike, Trees, Mountain } from 'lucide-react'
 import { trackEvent } from '@/lib/analytics'
+import Link from 'next/link'
 import OutlookCalendar from '@/components/OutlookCalendar'
+import { rideLink } from '@/lib/ride-link'
 
 const DISCIPLINE_LABELS = {
   route: 'Route',
@@ -532,18 +534,20 @@ export default function WeekendRidesClient({ initialData }) {
                             )}
                           </div>
 
-                          {s.url && (
-                            <a
-                              href={s.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              data-umami-event="clic_sortie_weekend_infos"
-                              data-umami-event-titre={s.titre}
-                              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-gray-100 hover:bg-[#00205b] text-[#00205b] hover:text-white text-xs font-bold rounded-sm transition-colors self-start"
-                            >
-                              Site de l'événement <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                            </a>
-                          )}
+                          {(() => {
+                            const link = rideLink(s)
+                            if (!link) return null
+                            const cls = "inline-flex items-center gap-1.5 px-3.5 py-2 bg-gray-100 hover:bg-[#00205b] text-[#00205b] hover:text-white text-xs font-bold rounded-sm transition-colors self-start"
+                            return link.internal ? (
+                              <Link href={link.href} data-umami-event="clic_sortie_weekend_infos" data-umami-event-titre={s.titre} className={cls}>
+                                Voir la page du club <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+                              </Link>
+                            ) : (
+                              <a href={link.href} target="_blank" rel="noopener noreferrer" data-umami-event="clic_sortie_weekend_infos" data-umami-event-titre={s.titre} className={cls}>
+                                Site de l'événement <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                              </a>
+                            )
+                          })()}
                         </div>
 
                         {/* Infos pratiques : Horaires & Lieu de départ */}

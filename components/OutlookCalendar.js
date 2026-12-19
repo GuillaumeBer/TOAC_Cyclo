@@ -1,7 +1,9 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { trackEvent } from '@/lib/analytics'
+import { rideLink } from '@/lib/ride-link'
 import { CalendarRange, Bike, Trees, Mountain, MapPin, ArrowUpRight, ChevronLeft, ChevronRight, ChevronDown } from 'lucide-react'
 
 const DISCIPLINE_ICONS = { route: Bike, gravel: Trees, vtt: Mountain }
@@ -86,10 +88,11 @@ function MonthCard({ year, month, items, startIso, endIso }) {
         {items.map((s) => {
           const day = new Date(`${s.date}T12:00:00`)
           const provisional = s.fiabilite !== 'confirmee'
+          const link = rideLink(s)
           const title = (
             <>
               <span className="font-bold text-[#00205b]">{s.titre}</span>
-              {s.url && <ArrowUpRight className="inline w-3.5 h-3.5 ml-0.5 text-[#0077b6]" aria-hidden="true" />}
+              {link && !link.internal && <ArrowUpRight className="inline w-3.5 h-3.5 ml-0.5 text-[#0077b6]" aria-hidden="true" />}
             </>
           )
           return (
@@ -101,17 +104,23 @@ function MonthCard({ year, month, items, startIso, endIso }) {
                 <span className="display block text-2xl font-bold text-[#0077b6]">{day.getDate()}</span>
               </span>
               <div className="min-w-0 text-sm">
-                {s.url ? (
-                  <a
-                    href={s.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-umami-event="clic_apercu_sortie"
-                    data-umami-event-titre={s.titre}
-                    className="hover:underline"
-                  >
-                    {title}
-                  </a>
+                {link ? (
+                  link.internal ? (
+                    <Link href={link.href} data-umami-event="clic_apercu_sortie" data-umami-event-titre={s.titre} className="hover:underline">
+                      {title}
+                    </Link>
+                  ) : (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-umami-event="clic_apercu_sortie"
+                      data-umami-event-titre={s.titre}
+                      className="hover:underline"
+                    >
+                      {title}
+                    </a>
+                  )
                 ) : (
                   title
                 )}
