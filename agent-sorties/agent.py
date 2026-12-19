@@ -91,6 +91,14 @@ Méthode :
   souvent plusieurs, liste-les tous. Ignore les parcours de marche.
 - Pour l'"url", donne la page de la sortie elle-même quand elle existe, pas une page de liste ou d'accueil.
 - Les interclubs FSGT sont ouverts à tous : type "ouverte".
+- PÉRIMÈTRE : ne retiens que les événements organisés ou labellisés par la FFVélo (anciennement FFCT), la FSGT ou l'UFOLEP :
+  figurant au calendrier d'une de ces fédérations (comité départemental, ligue, national), ou annoncés par un club affilié sur son
+  propre site. Écarte les balades d'associations non fédérales (associations de mobilité douce, municipalités, téléthons, comités
+  des fêtes), les événements de simples organisateurs privés et ceux d'autres fédérations (FFC, triathlon...). Si le doute persiste
+  sur l'affiliation, garde la sortie avec fiabilite "a_verifier" : la vérification chez l'organisateur tranchera.
+- Cherche aussi directement sur les sites des clubs de cyclotourisme de Toulouse et des communes voisines (rayon d'environ 60 km) :
+  rubriques agenda, calendrier, sorties, événements. Les annuaires de clubs des comités (FFVélo 31, FSGT 31) et une recherche
+  « club cyclo <commune> » donnent leurs adresses.
 
 Réponse finale : uniquement un bloc ```json contenant un objet de la forme
 {
@@ -556,6 +564,8 @@ def year_proven(s: dict) -> bool:
 
 DISCIPLINES = {"route": "Route", "gravel": "Gravel", "vtt": "VTT"}
 FEDERATIONS = ("FFVélo", "FSGT", "UFOLEP")
+# Une sortie dont la vérification chez l'organisateur conclut « autre » (hors FFVélo, FSGT, UFOLEP) n'est pas publiée sur le site ;
+# sans indice explicite (federation absente), elle reste publiée « à vérifier ».
 HORIZON_WEEKS = 26  # vision « 6 mois » publiée sur le site, en plus des 4 semaines détaillées
 
 
@@ -842,7 +852,7 @@ def publier_site(depuis: str | None = None, jusqu_a: str | None = None) -> tuple
     window = rolling_weeks(now.date(), 4)
     min_date = depuis if depuis is not None else window.start.isoformat()
     max_date = jusqu_a if jusqu_a is not None else window.end.isoformat()
-    sorties = db.all_retenues(depuis=min_date, jusqu_a=max_date)
+    sorties = [s for s in db.all_retenues(depuis=min_date, jusqu_a=max_date) if s.get("federation") != "autre"]
     if depuis is None:
         sorties = [s for s in sorties if not is_past_sortie(s, now)]
     last_search = db.last_search_info()
@@ -909,7 +919,7 @@ def publier_site(depuis: str | None = None, jusqu_a: str | None = None) -> tuple
             "fiabilite": s.get("fiabilite") or "a_verifier",
         }
         for s in db.all_retenues(depuis=horizon_start, jusqu_a=horizon_end)
-        if s.get("statut") != "annulee"
+        if s.get("statut") != "annulee" and s.get("federation") != "autre"
     ]
 
     payload = {
