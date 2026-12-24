@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-21T08:08:30",
-  "horizonEnd": "2027-06-21",
+  "updatedAt": "2026-12-24T20:08:54",
+  "horizonEnd": "2027-06-24",
   "apercu": [
     {
       "id": "2027-W05|la-salvetat-saint-gilles",
@@ -527,7 +527,7 @@
       "fiabilite": "a_verifier"
     }
   ],
-  "windowStart": "2026-12-21",
+  "windowStart": "2026-12-24",
   "windowEnd": "2027-01-24",
   "lastPeriodLabel": "4 prochaines semaines",
   "sorties": [
@@ -559,14 +559,14 @@
         }
       ],
       "circuits_non_precises": 0,
-      "tarif_inscription": "Licenciés : gratuit (adulte et -18 ans) ; non-licenciés : 3 € (adulte), 1 € (-18 ans)",
+      "tarif_inscription": "Gratuit pour les licenciés FFVélo (adulte et -18 ans) ; non-licenciés : 3 € (adulte), 1 € (-18 ans)",
       "contact": "Sébastien Clamens — 06 84 61 43 78 / sebastien.clamens0814@orange.fr / rieumes.cyclo@free.fr",
       "url": "https://veloenfrance.fr/randonnee/point-cafe-janvier-2027-1",
       "statut": "maintenue",
       "fiabilite": "confirmee",
       "preuve_date": "03/01/2027 : Point café",
       "distance_toulouse_km": 34.0,
-      "derniere_vue": "2026-12-21T08:08:30"
+      "derniere_vue": "2026-12-24T20:08:54"
     },
     {
       "id": "2027-W01|lherm",
@@ -588,13 +588,13 @@
       "circuits": [],
       "circuits_non_precises": 0,
       "tarif_inscription": "Gratuit",
-      "contact": "Pascal Selli (président) — 06 15 18 01 95 / sellipascal@gmail.com",
+      "contact": null,
       "url": "https://www.cyclotourisme-31.com/evenement-342-point-cafy-guidon-lhermois.html",
       "statut": "maintenue",
       "fiabilite": "a_verifier",
-      "preuve_date": "Le 10/01/2027 de 08h00 à 11h00",
+      "preuve_date": "Dimanche 10 Janvier 2027",
       "distance_toulouse_km": 26.0,
-      "derniere_vue": "2026-12-21T08:08:30"
+      "derniere_vue": "2026-12-24T20:08:54"
     },
     {
       "id": "2027-W02|bruguieres",
@@ -620,9 +620,9 @@
       "url": "https://www.cyclotourisme-31.com/evenement-54-point-cafy-cyclo-passion-bruguiy-res.html",
       "statut": "maintenue",
       "fiabilite": "a_verifier",
-      "preuve_date": "Le 17/01/2027 de 08h00 à 11h00",
+      "preuve_date": "Dimanche 17 Janvier 2027",
       "distance_toulouse_km": 14.0,
-      "derniere_vue": "2026-12-21T08:08:30"
+      "derniere_vue": "2026-12-24T20:08:54"
     },
     {
       "id": "2027-W03|blagnac",
@@ -644,13 +644,13 @@
       "circuits": [],
       "circuits_non_precises": 0,
       "tarif_inscription": "Gratuit",
-      "contact": "Jean-Louis Sarote (président) — 06 22 11 35 34 / Philippe Hays (trésorier) — 06 68 52 69 08 / veloclubblagnacais@gmail.com",
+      "contact": "veloclubblagnacais@gmail.com",
       "url": "https://www.cyclotourisme-31.com/evenement-405-point-cafy-blagnac.html",
       "statut": "maintenue",
       "fiabilite": "a_verifier",
-      "preuve_date": "Le 24/01/2027 de 08h00 à 12h00",
+      "preuve_date": "Dimanche 24 Janvier 2027",
       "distance_toulouse_km": 6.0,
-      "derniere_vue": "2026-12-21T08:08:30"
+      "derniere_vue": "2026-12-24T20:08:54"
     },
     {
       "id": "2027-W03|plaisance-du-touch",
@@ -661,7 +661,7 @@
       "heure_depart": null,
       "titre": "Route Givrée",
       "organisateur": "Cyclisme Plaisance",
-      "federation": null,
+      "federation": "FFVélo",
       "lieu_depart": "Plaisance-du-Touch",
       "code_postal": "31830",
       "adresse_depart": null,
@@ -672,13 +672,13 @@
       "circuits": [],
       "circuits_non_precises": 0,
       "tarif_inscription": null,
-      "contact": null,
-      "url": "https://crmuret.org/wp-content/uploads/2026/12/Calendrier-2027.pdf",
+      "contact": "Alain Ferrero (président) — 06 07 53 34 25 / president@cyclisme-plaisance.fr ; Jean-Marc Lebeau (secrétaire) — 07 78 82 79 80 / secretaire@cyclisme-plaisance.fr",
+      "url": "https://haute-garonne.ffvelo.fr/wp-content/uploads/sites/50/2026/12/calendrier-codep-2027-.pdf",
       "statut": "maintenue",
       "fiabilite": "a_verifier",
-      "preuve_date": "Dimanche 24 Janvier 2027",
+      "preuve_date": "24/01/2027 dimanche Plaisance-du-Touch Route givrée",
       "distance_toulouse_km": 13.0,
-      "derniere_vue": "2026-12-21T08:08:30"
+      "derniere_vue": "2026-12-24T20:08:54"
     }
   ]
 }
